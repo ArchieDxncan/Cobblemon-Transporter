@@ -21,12 +21,9 @@ pokemon_directory = os.path.join(current_directory, '..', 'cobblemon')
 #    print("Import canceled.")
 #    exit(0)
 
-# Locate PB8ToJson executable in the modules directory
+# Locate PB8ToJson.exe in the modules directory
 pb8_to_json_directory = os.path.join(current_directory, 'PokemonImporter')
-if sys.platform.startswith("win"):
-    pb8_to_json_exe = os.path.join(pb8_to_json_directory, 'PB8ToJson.exe')
-else:
-    pb8_to_json_exe = os.path.join(pb8_to_json_directory, 'PB8ToJson.dll')
+pb8_to_json_exe = os.path.join(pb8_to_json_directory, 'PB8ToJson.exe')
 
 # Ensure the executable exists
 if not os.path.isfile(pb8_to_json_exe):
@@ -39,7 +36,7 @@ root.withdraw()  # Hide the main window
 pb8_files = filedialog.askopenfilenames(
     initialdir=pokemon_directory,
     title="Select Pokemon files",
-    filetypes=((".pk* files", "*.pk9"), (".pa9 files", "*.pa9"), (".pb8 files", "*.pb8"), ("All files", "*.*"))
+    filetypes=((".pk* files", "*.pk9"), (".pa8 files", "*.pa8"), (".pa9 files", "*.pa9"), (".pb8 files", "*.pb8"), ("All files", "*.*"))
 )
 
 # Check if any files were selected
@@ -51,10 +48,10 @@ if not pb8_files:
 if not os.path.exists(pokemon_directory):
     os.makedirs(pokemon_directory)
 
-# Loop through the selected files and run PB8ToJson on each
+# Loop through the selected files and run PB8ToJson.exe on each
 for pb8_file in pb8_files:
     if sys.platform.startswith("linux"):
-        # We must have dotnetdesktop 9 installed in our wine prefix prior to running this
+        # We must have the .NET 10 desktop runtime installed in our wine prefix prior to running this
         subprocess.run(
             [
                 "/opt/wine-staging/bin/wine",
@@ -67,9 +64,7 @@ for pb8_file in pb8_files:
                 "DOTNET_BUNDLE_EXTRACT_BASE_DIR": ""
             }
         )
-    elif sys.platform == "darwin":  # macOS
-        subprocess.run(["dotnet", pb8_to_json_exe, pb8_file])
-    else:  # Windows
+    else:
         subprocess.run([pb8_to_json_exe, pb8_file])
 
 print("Conversion completed.")

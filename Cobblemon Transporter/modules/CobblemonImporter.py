@@ -456,6 +456,8 @@ def extract_pokemon_data(nbt_data, slot):
 
         # Get shiny status (assuming shiny is indicated by 'Shiny' key)
         shiny = int(pokemon_data.get('Shiny', 0))
+        # Cobblemon stores Alpha the same way as Shiny: 1 or 0
+        alpha = int(pokemon_data.get('Alpha', 0))
 
         # Get the ball type (assuming 'CaughtBall' stores the ball type)
         caught_ball = pokemon_data.get('CaughtBall', 'Unknown')
@@ -571,6 +573,7 @@ def extract_pokemon_data(nbt_data, slot):
             "health": health,
             "experience": experience,
             "shiny": shiny,
+            "alpha": alpha,
             "caught_ball": caught_ball,
             "gender": gender,
             "friendship": friendship,

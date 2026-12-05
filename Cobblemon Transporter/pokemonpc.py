@@ -229,7 +229,7 @@ class PokemonHomeApp:
             
             # Supported file extensions
             supported_extensions = {
-                '.pk9', '.cb9', '.pa9', '.pb8', '.pk8', '.pk7', '.pb7', '.pk6', '.pk5', '.pk4', '.pk3', '.dat', '.json', '.pkm'
+                '.pk9', '.cb9', '.pa8', '.pa9', '.pb8', '.pk8', '.pk7', '.pb7', '.pk6', '.pk5', '.pk4', '.pk3', '.dat', '.json', '.pkm'
             }
             
             for file_path in file_paths:
@@ -374,7 +374,7 @@ class PokemonHomeApp:
             # Supported file extensions
             supported_extensions = {
                 # Gen 9
-                '.pk9', '.cb9', '.pa9',
+                '.pk9', '.cb9', '.pa8', '.pa9',
                 # Gen 8
                 '.pb8', '.pk8', 
                 # Gen 7
@@ -414,7 +414,7 @@ class PokemonHomeApp:
                 else:
                     messagebox.showwarning(
                         "Unsupported File", 
-                        f"{os.path.basename(file_path)} is not a supported file type (.pk9, .cb9, .pa9, .pb8, .pk8, .dat, .pkm)."
+                        f"{os.path.basename(file_path)} is not a supported file type (.pk9, .cb9, .pa8, .pa9, .pb8, .pk8, .dat, .pkm)."
                     )
                     self.update_status(f"Import failed: Unsupported file type - {os.path.basename(file_path)}")
                     error_count += 1
@@ -987,6 +987,9 @@ class PokemonHomeApp:
         # Add shiny status if shiny
         if pokemon.get("shiny"):
             output_lines.append("Shiny: Yes")
+
+        if pokemon.get("alpha"):
+            output_lines.append("Alpha: Yes")
         
         # Add EVs if any are non-zero
         evs = pokemon.get("evs", {})
@@ -1211,6 +1214,14 @@ class PokemonHomeApp:
             
             tk.Label(shiny_box, text="✨ SHINY", font=("Roboto", 9, "bold"), 
                    fg=COLORS["text"], bg=COLORS["accent"]).pack()
+
+        if pokemon.get("alpha"):
+            alpha_box = tk.Frame(name_frame, bg="#C45C26",
+                              padx=8, pady=3, bd=1, relief=tk.RAISED)
+            alpha_box.pack(anchor=tk.W, pady=(5, 0))
+
+            tk.Label(alpha_box, text="ALPHA", font=("Roboto", 9, "bold"),
+                   fg="white", bg="#C45C26").pack()
         
         # Information bars - one for each attribute
         info_container = tk.Frame(main_frame, bg=COLORS["background"])
@@ -1747,7 +1758,7 @@ class PokemonHomeApp:
             },
             {
                 "title": "Importing Pokémon",
-                "content": "There are several ways to import your Pokémon:\n\n• Drag & Drop: Simply drag .pk9, .cb9, .pb8 or .pk8 files directly onto the application window.\n\n• Import Menu: Use File → Import .pk9 or File → Import .dat to import Pokémon from PK9 files or Cobblemon DAT files.\n\n• After importing, your Pokémon will appear in the storage boxes."
+                "content": "There are several ways to import your Pokémon:\n\n• Drag & Drop: Simply drag .pk9, .cb9, .pa8, .pa9, .pb8 or .pk8 files directly onto the application window.\n\n• Import Menu: Use File → Import .pk9 or File → Import .dat to import Pokémon from PKHeX files or Cobblemon DAT files.\n\n• After importing, your Pokémon will appear in the storage boxes."
             },
             {
                 "title": "Managing Boxes",

@@ -1,10 +1,4 @@
-try:
-    import nbtlib
-except ImportError:
-    print("Error: nbtlib is not installed.")
-    print("Please run install.bat to set up the virtual environment and install dependencies.")
-    sys.exit(1)
-
+import nbtlib
 import json
 import os
 import tkinter as tk
@@ -340,9 +334,8 @@ def merge_pokemon_data(existing_slot, new_data):
         if not isinstance(new_data['ivs'], dict):
             safe_print("Warning: 'ivs' is not a dictionary, skipping IV merge")
         else:
-            ivs = nbtlib.Compound()
-            base = nbtlib.Compound()
-            hyper_trained = nbtlib.Compound()  # Empty compound
+            ivs = existing_slot.get('IVs', nbtlib.Compound())
+            base = ivs.get('Base', nbtlib.Compound())
             for stat, value in new_data['ivs'].items():
                 normalized_stat = normalize_stat_name(stat)
                 if normalized_stat:
@@ -351,7 +344,6 @@ def merge_pokemon_data(existing_slot, new_data):
                 else:
                     safe_print(f"Warning: Unknown stat name '{stat}' in IVs, skipping")
             ivs['Base'] = base
-            ivs['HyperTrained'] = hyper_trained
             existing_slot['IVs'] = ivs
 
     # Merge EVs with validation and normalization
@@ -359,14 +351,16 @@ def merge_pokemon_data(existing_slot, new_data):
         if not isinstance(new_data['evs'], dict):
             safe_print("Warning: 'evs' is not a dictionary, skipping EV merge")
         else:
-            evs = nbtlib.Compound()  # Start fresh
+            evs = existing_slot.get('EVs', nbtlib.Compound())
+            base = evs.get('Base', nbtlib.Compound())
             for stat, value in new_data['evs'].items():
                 normalized_stat = normalize_stat_name(stat)
                 if normalized_stat:
                     validated_value = validate_ev_value(value)
-                    evs[f'cobblemon:{normalized_stat}'] = nbtlib.Int(validated_value)
+                    base[f'cobblemon:{normalized_stat}'] = nbtlib.Int(validated_value)
                 else:
                     safe_print(f"Warning: Unknown stat name '{stat}' in EVs, skipping")
+            evs['Base'] = base
             existing_slot['EVs'] = evs
 
     # Handle moves
@@ -423,6 +417,8 @@ def merge_pokemon_data(existing_slot, new_data):
         existing_slot['Experience'] = nbtlib.Int(new_data['experience'])
     if 'shiny' in new_data:
         existing_slot['Shiny'] = nbtlib.Byte(new_data['shiny'])
+    if 'alpha' in new_data:
+        existing_slot['Alpha'] = nbtlib.Byte(new_data['alpha'])
     if 'caught_ball' in new_data:
         existing_slot['CaughtBall'] = nbtlib.String(new_data['caught_ball'].lower())
     if 'gender' in new_data:

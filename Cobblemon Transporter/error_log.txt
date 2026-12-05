@@ -1,0 +1,16 @@
+Error occurred at: 04/12/2026 22:33:58
+Error Message: Response status code does not indicate success: 404 (Not Found).
+Species: honedge
+Ability: No-guard
+Moves: metal-sound, aerial-ace, auto-tomize, shadow-sneak
+Nature: Mild
+Gender: FEMALE
+
+Error occurred at: 04/12/2026 22:34:50
+Error Message: Response status code does not indicate success: 404 (Not Found).
+Species: honedge
+Ability: No-guard
+Moves: metal-sound, aerial-ace, auto-tomize, shadow-sneak
+Nature: Mild
+Gender: FEMALE
+

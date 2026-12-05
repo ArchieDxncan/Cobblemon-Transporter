@@ -1,24 +1,24 @@
 {
   "runtimeTarget": {
-    "name": ".NETCoreApp,Version=v9.0",
+    "name": ".NETCoreApp,Version=v10.0",
     "signature": ""
   },
   "compilationOptions": {},
   "targets": {
-    ".NETCoreApp,Version=v9.0": {
+    ".NETCoreApp,Version=v10.0": {
       "PB8ToJson/1.0.0": {
         "dependencies": {
-          "PKHeX.Core": "25.11.16"
+          "PKHeX.Core": "26.10.18"
         },
         "runtime": {
           "PB8ToJson.dll": {}
         }
       },
-      "PKHeX.Core/25.11.16": {
+      "PKHeX.Core/26.10.18": {
         "runtime": {
-          "lib/net9.0/PKHeX.Core.dll": {
-            "assemblyVersion": "25.11.16.0",
-            "fileVersion": "25.11.16.0"
+          "lib/net10.0/PKHeX.Core.dll": {
+            "assemblyVersion": "26.10.18.0",
+            "fileVersion": "26.10.18.0"
           }
         }
       }
@@ -30,12 +30,12 @@
       "serviceable": false,
       "sha512": ""
     },
-    "PKHeX.Core/25.11.16": {
+    "PKHeX.Core/26.10.18": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-HGFgv/bH+AnIavAsNhuSad3MVvtZxikJRPjZIop+3bEq8yOuVjx9VJUmPF2IqRUclBpvsHPSXfavQ/1HmKy9Fg==",
-      "path": "pkhex.core/25.11.16",
-      "hashPath": "pkhex.core.25.11.16.nupkg.sha512"
+      "sha512": "sha512-WjN9C13YCHk9hOL3RtLdPLAEYH+/YsB8Bx+RXoiACpS4UEig5fAmcp0N0ttjbVqHtjzzTbzgyY5aGTAbYNnWGw==",
+      "path": "pkhex.core/26.10.18",
+      "hashPath": "pkhex.core.26.10.18.nupkg.sha512"
     }
   }
 }
