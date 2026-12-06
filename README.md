@@ -1,4 +1,7 @@
-![Cobblemon Transporter Logo](https://github.com/ArchieDxncan/cobblemon-transporter/blob/main/Images/cobblemontransporter.png) <!-- Replace with the path to your logo -->
+##Cobblemon Transporter 2 is available and is built into my fork of PKForge!
+https://github.com/ArchieDxncan/PKForge
+
+![Cobblemon Transporter Logo](https://github.com/ArchieDxncan/cobblemon-transporter/blob/main/Images/cobblemontransporter.png)
 
 ![GitHub License](https://img.shields.io/github/license/ArchieDxncan/Cobblemon-Transporter?color=blue)  
 ![GitHub Release](https://img.shields.io/github/v/release/ArchieDxncan/Cobblemon-Transporter?include_prereleases)  
